@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>End Semester Examinations Schedule - Fall 2025</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --primary-dark: #1e40af;
+            --accent-green: #059669;
+            --accent-orange: #ea580c;
+            --accent-purple: #7c3aed;
+            --accent-red: #dc2626;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-light: #94a3b8;
+            --border-light: #e2e8f0;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .exam-schedule {
+            width: 100%;
+            max-width: 1000px;
+            background: var(--bg-white);
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .header-gradient {
+            height: 6px;
+            background: linear-gradient(90deg, 
+                var(--primary-blue) 0%, 
+                var(--accent-green) 25%, 
+                #f59e0b 50%, 
+                var(--accent-orange) 75%, 
+                var(--accent-purple) 100%);
+        }
+
+        .header-main {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-main::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        .header-main h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 8px;
+            position: relative;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header-main .subtitle {
+            font-size: 1.2em;
+            font-weight: 400;
+            opacity: 0.95;
+            position: relative;
+        }
+
+        .header-main .degree-program {
+            font-size: 1em;
+            font-weight: 500;
+            margin-top: 12px;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        .today-date {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        .schedule-container {
+            padding: 30px;
+        }
+
+        .schedule-header {
+            display: grid;
+            grid-template-columns: 180px 1fr 120px 120px;
+            gap: 20px;
+            padding: 20px 25px;
+            background: var(--bg-light);
+            border-radius: 16px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-light);
+        }
+
+        .schedule-header span {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .exam-row {
+            display: grid;
+            grid-template-columns: 180px 1fr 120px 120px;
+            gap: 20px;
+            padding: 20px 25px;
+            margin-bottom: 8px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+            background: var(--bg-white);
+            position: relative;
+        }
+
+        .exam-row:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary-blue);
+            box-shadow: var(--shadow);
+        }
+
+        .exam-row::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 70%;
+            border-radius: 0 4px 4px 0;
+            background: var(--primary-blue);
+        }
+
+        .exam-row:nth-child(2)::before { background: var(--accent-green); }
+        .exam-row:nth-child(3)::before { background: var(--accent-orange); }
+        .exam-row:nth-child(4)::before { background: var(--accent-purple); }
+        .exam-row:nth-child(5)::before { background: var(--accent-red); }
+
+        .date-cell {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .date-main {
+            font-size: 1em;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .date-day {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .subject-cell {
+            display: flex;
+            align-items: center;
+        }
+
+        .subject-name {
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 0.95em;
+            line-height: 1.4;
+        }
+
+        .subject-code {
+            font-size: 0.8em;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        .days-left-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .days-badge {
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 600;
+            text-align: center;
+            min-width: 100px;
+        }
+
+        .days-badge.future {
+            background: var(--accent-orange);
+        }
+
+        .days-badge.today {
+            background: var(--accent-red);
+        }
+
+        .days-badge.tomorrow {
+            background: var(--accent-purple);
+        }
+
+        .days-badge.past {
+            background: var(--text-light);
+        }
+
+        .time-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .time-badge {
+            background: var(--primary-blue);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 500;
+            text-align: center;
+            min-width: 100px;
+        }
+
+        .completion-section {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, var(--accent-green) 0%, #047857 100%);
+            color: white;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .completion-text {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .completion-subtext {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .footer {
+            padding: 25px 30px;
+            background: var(--bg-light);
+            text-align: center;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .footer-note {
+            color: var(--text-secondary);
+            font-size: 0.85em;
+            font-weight: 400;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+            }
+            
+            .header-main {
+                padding: 30px 20px;
+            }
+            
+            .header-main h1 {
+                font-size: 1.8em;
+            }
+            
+            .schedule-container {
+                padding: 20px;
+            }
+            
+            .schedule-header,
+            .exam-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                padding: 15px;
+            }
+            
+            .schedule-header {
+                display: none;
+            }
+            
+            .time-badge,
+            .days-badge {
+                align-self: start;
+                justify-self: start;
+            }
+        }
+
+        .university-brand {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            font-weight: 600;
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="exam-schedule">
+        <div class="header-gradient"></div>
+        
+        <div class="header-main">
+            <div class="university-brand">NUST</div>
+            <h1>END SEMESTER EXAMINATIONS SCHEDULE</h1>
+            <div class="subtitle">FALL 2025</div>
+            <div class="degree-program">BE ELECTRICAL ENGINEERING</div>
+            <div class="today-date" id="currentDate">Today: Loading...</div>
+        </div>
+
+        <div class="schedule-container">
+            <div class="schedule-header">
+                <span>Date</span>
+                <span>Course / Subject</span>
+                <span>Days Left</span>
+                <span>Timing</span>
+            </div>
+
+            <div class="schedule-content" id="examSchedule">
+                <!-- Exam rows will be populated by JavaScript -->
+            </div>
+
+            <div class="completion-section" id="completionMessage" style="display: none;">
+                <div class="completion-text">🎓 All Exams Completed Successfully!</div>
+                <div class="completion-subtext">End Semester Examinations Concluded</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-note">
+                Total Examination Period: 22nd December 2025 - 31st December 2025 | All exams: 09:00 - 12:00 Hours
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Exam data
+        const exams = [
+            { date: '2025-12-22', name: 'Application of ICT', code: 'EE-101', day: 'Monday' },
+            { date: '2025-12-24', name: 'Applied Physics', code: 'EE-102', day: 'Wednesday' },
+            { date: '2025-12-26', name: 'Functional English', code: 'HU-101', day: 'Friday' },
+            { date: '2025-12-29', name: 'Calculus & Analytical Geometry', code: 'MT-101', day: 'Monday' },
+            { date: '2025-12-31', name: 'Linear Circuit Analysis', code: 'EE-103', day: 'Wednesday' }
+        ];
+
+        function calculateDaysLeft(examDate) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            const exam = new Date(examDate);
+            exam.setHours(0, 0, 0, 0);
+            
+            const diffTime = exam - today;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            return diffDays;
+        }
+
+        function getDaysBadge(daysLeft) {
+            if (daysLeft < 0) return { text: 'Completed', class: 'past' };
+            if (daysLeft === 0) return { text: 'Today!', class: 'today' };
+            if (daysLeft === 1) return { text: 'Tomorrow', class: 'tomorrow' };
+            return { text: `${daysLeft} Days`, class: 'future' };
+        }
+
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('en-GB', { 
+                day: '2-digit', 
+                month: 'short', 
+                year: 'numeric' 
+            });
+        }
+
+        function renderSchedule() {
+            const scheduleContainer = document.getElementById('examSchedule');
+            const completionMessage = document.getElementById('completionMessage');
+            const currentDateElement = document.getElementById('currentDate');
+            
+            // Update current date
+            const today = new Date();
+            currentDateElement.textContent = `Today: ${today.toLocaleDateString('en-GB', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            })}`;
+            
+            let allCompleted = true;
+            let scheduleHTML = '';
+            
+            exams.forEach((exam, index) => {
+                const daysLeft = calculateDaysLeft(exam.date);
+                const badge = getDaysBadge(daysLeft);
+                const formattedDate = formatDate(exam.date);
+                
+                if (daysLeft >= 0) allCompleted = false;
+                
+                scheduleHTML += `
+                    <div class="exam-row">
+                        <div class="date-cell">
+                            <div class="date-main">${formattedDate}</div>
+                            <div class="date-day">${exam.day}</div>
+                        </div>
+                        <div class="subject-cell">
+                            <div>
+                                <div class="subject-name">${exam.name}</div>
+                                <div class="subject-code">${exam.code}</div>
+                            </div>
+                        </div>
+                        <div class="days-left-cell">
+                            <div class="days-badge ${badge.class}">${badge.text}</div>
+                        </div>
+                        <div class="time-cell">
+                            <div class="time-badge">09:00 - 12:00</div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            scheduleContainer.innerHTML = scheduleHTML;
+            completionMessage.style.display = allCompleted ? 'block' : 'none';
+        }
+
+        // Initialize the schedule
+        renderSchedule();
+
+        // Update the schedule every day
+        setInterval(() => {
+            renderSchedule();
+        }, 24 * 60 * 60 * 1000); // Update every 24 hours
+
+    </script>
+
+</body>
+</html>
